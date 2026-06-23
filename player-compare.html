@@ -33,14 +33,13 @@ header h1 {
 
 header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
 
-/* Search section */
 .search-section {
   display: flex;
   gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
   padding: 24px 20px 12px;
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
 }
 
@@ -51,7 +50,7 @@ header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
   padding: 20px;
   flex: 1;
   min-width: 260px;
-  max-width: 380px;
+  max-width: 400px;
 }
 
 .search-card h2 {
@@ -82,41 +81,44 @@ header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
 
 .dropdown {
   position: absolute;
-  top: calc(100% + 4px);
-  left: 0; right: 0;
+  top: calc(100% + 4px); left: 0; right: 0;
   background: #1a2540;
   border: 1px solid #1f2d3d;
   border-radius: 10px;
   z-index: 100;
-  overflow: hidden;
   display: none;
   max-height: 240px;
   overflow-y: auto;
 }
-
 .dropdown.open { display: block; }
 
 .dropdown-item {
-  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
   cursor: pointer;
-  transition: background 0.15s;
   border-bottom: 1px solid #1f2d3d;
+  transition: background 0.15s;
 }
-
 .dropdown-item:last-child { border-bottom: none; }
 .dropdown-item:hover { background: #243050; }
 
-.dropdown-item .d-name { font-size: 0.9rem; font-weight: 600; }
-.dropdown-item .d-meta { font-size: 0.72rem; color: #7a8ba0; margin-top: 2px; }
-
-.dropdown-msg {
-  padding: 12px 14px;
-  color: #7a8ba0;
-  font-size: 0.82rem;
-  text-align: center;
+.dropdown-item img {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1f2d3d;
+  flex-shrink: 0;
 }
 
-/* Selected player mini-card */
+.d-name { font-size: 0.88rem; font-weight: 600; }
+.d-meta { font-size: 0.7rem; color: #7a8ba0; margin-top: 1px; }
+.dropdown-msg { padding: 12px 14px; color: #7a8ba0; font-size: 0.82rem; text-align: center; }
+
+.spinner { display: none; font-size: 0.75rem; color: #7a8ba0; margin-top: 8px; text-align: center; }
+.spinner.visible { display: block; }
+
 .selected-player {
   display: none;
   align-items: center;
@@ -126,60 +128,52 @@ header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
   border-radius: 10px;
   padding: 10px 12px;
 }
-
 .selected-player.visible { display: flex; }
 
-.sel-img {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #1f2d3d;
-  flex-shrink: 0;
-}
-
+.sel-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1f2d3d; flex-shrink: 0; }
 .sel-info { flex: 1; min-width: 0; }
 .sel-name { font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sel-meta { font-size: 0.7rem; color: #7a8ba0; margin-top: 2px; }
-
-.sel-clear {
-  background: none; border: none; color: #7a8ba0;
-  cursor: pointer; font-size: 1.1rem; padding: 2px 4px;
-  flex-shrink: 0;
-}
+.sel-clear { background: none; border: none; color: #7a8ba0; cursor: pointer; font-size: 1.1rem; padding: 2px 4px; flex-shrink: 0; }
 .sel-clear:hover { color: #fff; }
 
-.loading-spinner {
+/* Optional stats */
+.optional-stats {
   display: none;
-  font-size: 0.75rem;
-  color: #7a8ba0;
-  margin-top: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #1f2d3d;
+}
+.optional-stats.visible { display: block; }
+.optional-stats p { font-size: 0.68rem; color: #7a8ba0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+.stat-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+.stat-input-group label { display: block; font-size: 0.65rem; color: #7a8ba0; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+.stat-input-group input {
+  width: 100%;
+  background: #0a0f1e;
+  border: 1px solid #1f2d3d;
+  border-radius: 7px;
+  padding: 6px 8px;
+  color: #fff;
+  font-size: 0.9rem;
   text-align: center;
 }
-.loading-spinner.visible { display: block; }
+.stat-input-group input:focus { outline: none; border-color: #4a5f7a; }
 
-/* Compare button */
 .compare-btn {
   display: block;
   margin: 20px auto 32px;
   padding: 13px 44px;
   background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
-  box-shadow: 0 4px 24px rgba(0, 210, 255, 0.3);
+  color: #fff; border: none; border-radius: 50px;
+  font-size: 0.95rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+  box-shadow: 0 4px 24px rgba(0,210,255,0.3);
 }
-
-.compare-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 210, 255, 0.45);
-}
-
+.compare-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,210,255,0.45); }
 .compare-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Results */
@@ -196,36 +190,32 @@ header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
 .player-hero { text-align: center; flex: 1; }
 
 .player-hero .photo-wrap {
-  width: 80px; height: 80px;
+  width: 90px; height: 90px;
   border-radius: 50%;
   overflow: hidden;
   margin: 0 auto 10px;
   border: 3px solid transparent;
-}
-.p1-photo { border-color: #00d2ff !important; box-shadow: 0 0 20px rgba(0,210,255,0.3); }
-.p2-photo { border-color: #ff6b35 !important; box-shadow: 0 0 20px rgba(255,107,53,0.3); }
-
-.player-hero .photo-wrap img {
-  width: 100%; height: 100%;
-  object-fit: cover;
   background: #1f2d3d;
 }
+.p1-photo { border-color: #00d2ff !important; box-shadow: 0 0 24px rgba(0,210,255,0.35); }
+.p2-photo { border-color: #ff6b35 !important; box-shadow: 0 0 24px rgba(255,107,53,0.35); }
 
+.player-hero .photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .player-hero .pname { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 .player-hero .ppos { font-size: 0.72rem; color: #7a8ba0; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
 .player-hero .pclub { font-size: 0.72rem; color: #5a6f88; margin-top: 2px; }
 
 .vs-badge { font-size: 1.4rem; font-weight: 900; color: #ffffff22; flex-shrink: 0; }
 
-/* Summary cards */
-.summary-grid {
+/* Profile cards */
+.profile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin-bottom: 28px;
 }
 
-.info-card {
+.profile-card {
   background: #111827;
   border-radius: 14px;
   padding: 18px;
@@ -233,133 +223,78 @@ header p { color: #7a8ba0; margin-top: 6px; font-size: 0.85rem; }
   position: relative;
   overflow: hidden;
 }
-
-.info-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
+.profile-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
 }
+.p1-profile::before { background: linear-gradient(90deg, #00d2ff, #0066ff); }
+.p2-profile::before { background: linear-gradient(90deg, #ff6b35, #ff9a5e); }
 
-.p1-info::before { background: linear-gradient(90deg, #00d2ff, #0066ff); }
-.p2-info::before { background: linear-gradient(90deg, #ff6b35, #ff9a5e); }
-
-.info-card .market-val {
-  font-size: 1.6rem;
-  font-weight: 900;
-  margin-bottom: 2px;
-}
-
-.p1-info .market-val { color: #00d2ff; }
-.p2-info .market-val { color: #ff6b35; }
-
-.info-card .mv-label { font-size: 0.65rem; color: #7a8ba0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.profile-card .nat-flag { font-size: 1.4rem; margin-bottom: 8px; }
+.profile-card .nat-name { font-size: 0.72rem; color: #7a8ba0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
 
 .info-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.pill {
-  background: #0a0f1e;
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-size: 0.7rem;
-  color: #aab5c4;
-}
-
+.pill { background: #0a0f1e; border-radius: 20px; padding: 4px 10px; font-size: 0.7rem; color: #aab5c4; }
 .pill span { color: #fff; font-weight: 600; }
 
-/* Stat bars */
-.stats-section { margin-top: 8px; }
+hr.divider { border: none; border-top: 1px solid #1f2d3d; margin: 22px 0; }
 
+/* Stat bars */
 .stats-section h3 {
-  text-align: center;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #7a8ba0;
-  margin-bottom: 18px;
+  text-align: center; font-size: 0.65rem;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: #7a8ba0; margin-bottom: 18px;
 }
 
 .stat-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 13px;
+  display: flex; align-items: center;
+  gap: 10px; margin-bottom: 13px;
 }
 
 .stat-bar-left, .stat-bar-right {
-  flex: 1;
-  height: 9px;
-  background: #1f2d3d;
-  border-radius: 10px;
-  overflow: hidden;
-  position: relative;
+  flex: 1; height: 9px;
+  background: #1f2d3d; border-radius: 10px;
+  overflow: hidden; position: relative;
 }
-
 .stat-bar-left .fill {
   position: absolute; right: 0; top: 0; bottom: 0;
   background: linear-gradient(90deg, #0066ff, #00d2ff);
-  border-radius: 10px;
-  width: 0;
-  transition: width 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 10px; width: 0;
+  transition: width 0.7s cubic-bezier(0.23,1,0.32,1);
 }
-
 .stat-bar-right .fill {
   position: absolute; left: 0; top: 0; bottom: 0;
   background: linear-gradient(90deg, #ff6b35, #ff9a5e);
-  border-radius: 10px;
-  width: 0;
-  transition: width 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 10px; width: 0;
+  transition: width 0.7s cubic-bezier(0.23,1,0.32,1);
 }
 
 .stat-label {
-  width: 100px;
-  text-align: center;
-  font-size: 0.68rem;
-  color: #7a8ba0;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  flex-shrink: 0;
+  width: 100px; text-align: center;
+  font-size: 0.68rem; color: #7a8ba0;
+  text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0;
 }
 
 .stat-value-left, .stat-value-right {
-  width: 44px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-align: center;
-  flex-shrink: 0;
+  width: 44px; font-size: 0.88rem;
+  font-weight: 700; text-align: center; flex-shrink: 0;
 }
-
 .stat-value-left { color: #00d2ff; }
 .stat-value-right { color: #ff6b35; }
 .stat-value-left.winner, .stat-value-right.winner { color: #ffcc00; }
 
-hr.divider { border: none; border-top: 1px solid #1f2d3d; margin: 22px 0; }
-
-.source-note {
-  text-align: center;
-  font-size: 0.68rem;
-  color: #3a4f68;
-  margin-top: 28px;
+.no-stats-note {
+  text-align: center; font-size: 0.75rem;
+  color: #3a4f68; margin-top: 12px;
 }
 
-.error-msg {
-  background: #2a1515;
-  border: 1px solid #5a2020;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 0.82rem;
-  color: #ff8080;
-  margin-top: 10px;
-  display: none;
-}
-.error-msg.visible { display: block; }
+.source-note { text-align: center; font-size: 0.68rem; color: #3a4f68; margin-top: 28px; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>⚽ Player Comparison</h1>
-  <p>Search for any player — stats pulled live from Transfermarkt</p>
+  <p>Search any player — profile data pulled live from TheSportsDB</p>
 </header>
 
 <div class="search-section">
@@ -370,15 +305,22 @@ hr.divider { border: none; border-top: 1px solid #1f2d3d; margin: 22px 0; }
       <input type="text" id="p1-search" placeholder="Search player name…" autocomplete="off">
       <div class="dropdown" id="p1-dropdown"></div>
     </div>
-    <div class="loading-spinner" id="p1-spinner">Searching…</div>
-    <div class="error-msg" id="p1-error"></div>
+    <div class="spinner" id="p1-spinner">Searching…</div>
     <div class="selected-player" id="p1-selected">
       <img class="sel-img" id="p1-sel-img" src="" alt="">
       <div class="sel-info">
         <div class="sel-name" id="p1-sel-name"></div>
         <div class="sel-meta" id="p1-sel-meta"></div>
       </div>
-      <button class="sel-clear" onclick="clearPlayer(1)" title="Clear">✕</button>
+      <button class="sel-clear" onclick="clearPlayer(1)">✕</button>
+    </div>
+    <div class="optional-stats" id="p1-opt-stats">
+      <p>Career stats (optional)</p>
+      <div class="stat-inputs">
+        <div class="stat-input-group"><label>Goals</label><input type="number" id="p1-goals" placeholder="0" min="0"></div>
+        <div class="stat-input-group"><label>Assists</label><input type="number" id="p1-assists" placeholder="0" min="0"></div>
+        <div class="stat-input-group"><label>Apps</label><input type="number" id="p1-apps" placeholder="0" min="0"></div>
+      </div>
     </div>
   </div>
 
@@ -389,333 +331,286 @@ hr.divider { border: none; border-top: 1px solid #1f2d3d; margin: 22px 0; }
       <input type="text" id="p2-search" placeholder="Search player name…" autocomplete="off">
       <div class="dropdown" id="p2-dropdown"></div>
     </div>
-    <div class="loading-spinner" id="p2-spinner">Searching…</div>
-    <div class="error-msg" id="p2-error"></div>
+    <div class="spinner" id="p2-spinner">Searching…</div>
     <div class="selected-player" id="p2-selected">
       <img class="sel-img" id="p2-sel-img" src="" alt="">
       <div class="sel-info">
         <div class="sel-name" id="p2-sel-name"></div>
         <div class="sel-meta" id="p2-sel-meta"></div>
       </div>
-      <button class="sel-clear" onclick="clearPlayer(2)" title="Clear">✕</button>
+      <button class="sel-clear" onclick="clearPlayer(2)">✕</button>
+    </div>
+    <div class="optional-stats" id="p2-opt-stats">
+      <p>Career stats (optional)</p>
+      <div class="stat-inputs">
+        <div class="stat-input-group"><label>Goals</label><input type="number" id="p2-goals" placeholder="0" min="0"></div>
+        <div class="stat-input-group"><label>Assists</label><input type="number" id="p2-assists" placeholder="0" min="0"></div>
+        <div class="stat-input-group"><label>Apps</label><input type="number" id="p2-apps" placeholder="0" min="0"></div>
+      </div>
     </div>
   </div>
 </div>
 
 <button class="compare-btn" id="compare-btn" onclick="compare()" disabled>Compare Players</button>
 
-<!-- RESULTS -->
 <div id="results">
-
-  <!-- Player headers -->
   <div class="player-headers">
     <div class="player-hero">
-      <div class="photo-wrap p1-photo">
-        <img id="r-p1-img" src="" alt="">
-      </div>
+      <div class="photo-wrap p1-photo"><img id="r-p1-img" src="" alt=""></div>
       <div class="pname" id="r-p1-name"></div>
       <div class="ppos" id="r-p1-pos"></div>
       <div class="pclub" id="r-p1-club"></div>
     </div>
     <div class="vs-badge">VS</div>
     <div class="player-hero">
-      <div class="photo-wrap p2-photo">
-        <img id="r-p2-img" src="" alt="">
-      </div>
+      <div class="photo-wrap p2-photo"><img id="r-p2-img" src="" alt=""></div>
       <div class="pname" id="r-p2-name"></div>
       <div class="ppos" id="r-p2-pos"></div>
       <div class="pclub" id="r-p2-club"></div>
     </div>
   </div>
 
-  <!-- Market value + profile pills -->
-  <div class="summary-grid">
-    <div class="info-card p1-info">
-      <div class="market-val" id="r-p1-mv">—</div>
-      <div class="mv-label">Market Value</div>
+  <div class="profile-grid">
+    <div class="profile-card p1-profile">
+      <div class="nat-flag" id="r-p1-flag"></div>
+      <div class="nat-name" id="r-p1-nat"></div>
       <div class="info-pills" id="r-p1-pills"></div>
     </div>
-    <div class="info-card p2-info">
-      <div class="market-val" id="r-p2-mv">—</div>
-      <div class="mv-label">Market Value</div>
+    <div class="profile-card p2-profile">
+      <div class="nat-flag" id="r-p2-flag"></div>
+      <div class="nat-name" id="r-p2-nat"></div>
       <div class="info-pills" id="r-p2-pills"></div>
     </div>
   </div>
 
   <hr class="divider">
 
-  <!-- Stat bars -->
   <div class="stats-section">
-    <h3>Career Stats (All Competitions)</h3>
+    <h3>Head-to-Head Comparison</h3>
     <div id="stat-bars"></div>
   </div>
 
-  <div class="source-note">Data sourced via Transfermarkt · transfermarkt-api.fly.dev</div>
+  <div class="source-note">Profile data via TheSportsDB · thesportsdb.com</div>
 </div>
 
 <script>
-const TM_API = 'https://transfermarkt-api.fly.dev';
+const API = 'https://www.thesportsdb.com/api/v1/json/3';
+let players = {1: null, 2: null};
+let timers = {1: null, 2: null};
 
-async function apiFetch(path) {
-  const res = await fetch(TM_API + path);
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json();
+// Country name → flag emoji
+function countryFlag(name) {
+  const map = {
+    'Argentina':'🇦🇷','Brazil':'🇧🇷','France':'🇫🇷','Spain':'🇪🇸','Germany':'🇩🇪',
+    'Portugal':'🇵🇹','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Italy':'🇮🇹','Netherlands':'🇳🇱','Belgium':'🇧🇪',
+    'Uruguay':'🇺🇾','Croatia':'🇭🇷','Poland':'🇵🇱','Senegal':'🇸🇳','Morocco':'🇲🇦',
+    'Nigeria':'🇳🇬','Egypt':'🇪🇬','Ivory Coast':'🇨🇮','Ghana':'🇬🇭','Cameroon':'🇨🇲',
+    'Japan':'🇯🇵','South Korea':'🇰🇷','USA':'🇺🇸','Mexico':'🇲🇽','Colombia':'🇨🇴',
+    'Chile':'🇨🇱','Serbia':'🇷🇸','Norway':'🇳🇴','Sweden':'🇸🇪','Denmark':'🇩🇰',
+    'Switzerland':'🇨🇭','Austria':'🇦🇹','Wales':'🏴󠁧󠁢󠁷󠁬󠁳󠁿','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    'Canada':'🇨🇦','Australia':'🇦🇺','Algeria':'🇩🇿','Tunisia':'🇹🇳',
+  };
+  return map[name] || '🌍';
 }
 
-let players = { 1: null, 2: null };
-let debounceTimers = { 1: null, 2: null };
-
-function fmtMV(val) {
-  if (!val) return 'N/A';
-  if (val >= 1e9) return '€' + (val / 1e9).toFixed(1) + 'B';
-  if (val >= 1e6) return '€' + (val / 1e6).toFixed(1) + 'M';
-  if (val >= 1e3) return '€' + (val / 1e3).toFixed(0) + 'K';
-  return '€' + val;
+function parseHeight(str) {
+  // "1.70 m (5 ft 7 in)" → 170
+  const m = str?.match(/(\d+\.\d+)\s*m/);
+  return m ? Math.round(parseFloat(m[1]) * 100) : null;
 }
 
-function fmtHeight(cm) {
-  if (!cm) return '—';
-  return cm + ' cm';
+function parseWeight(str) {
+  // "148 lbs" → 67 kg
+  const lbs = str?.match(/(\d+)\s*lbs/);
+  if (lbs) return Math.round(parseInt(lbs[1]) * 0.453592);
+  const kg = str?.match(/(\d+)\s*kg/);
+  if (kg) return parseInt(kg[1]);
+  return null;
 }
 
-function getInitials(name) {
-  return (name || '').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+function calcAge(dob) {
+  if (!dob) return null;
+  const diff = Date.now() - new Date(dob).getTime();
+  return Math.floor(diff / (365.25 * 24 * 3600 * 1000));
 }
 
-// Search
 function setupSearch(num) {
   const input = document.getElementById(`p${num}-search`);
-  const dropdown = document.getElementById(`p${num}-dropdown`);
+  const dd = document.getElementById(`p${num}-dropdown`);
 
   input.addEventListener('input', () => {
     const q = input.value.trim();
-    clearTimeout(debounceTimers[num]);
-    if (q.length < 2) { closeDropdown(num); return; }
-    debounceTimers[num] = setTimeout(() => searchPlayers(num, q), 350);
+    clearTimeout(timers[num]);
+    if (q.length < 2) { dd.classList.remove('open'); return; }
+    timers[num] = setTimeout(() => doSearch(num, q), 350);
   });
 
-  input.addEventListener('focus', () => {
-    if (dropdown.children.length > 0) dropdown.classList.add('open');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!input.contains(e.target) && !dropdown.contains(e.target)) closeDropdown(num);
+  document.addEventListener('click', e => {
+    if (!input.contains(e.target) && !dd.contains(e.target)) dd.classList.remove('open');
   });
 }
 
-function closeDropdown(num) {
-  document.getElementById(`p${num}-dropdown`).classList.remove('open');
-}
-
-async function searchPlayers(num, query) {
-  const dropdown = document.getElementById(`p${num}-dropdown`);
+async function doSearch(num, query) {
+  const dd = document.getElementById(`p${num}-dropdown`);
   const spinner = document.getElementById(`p${num}-spinner`);
-  const errEl = document.getElementById(`p${num}-error`);
-
-  errEl.classList.remove('visible');
   spinner.classList.add('visible');
-  dropdown.classList.remove('open');
-  dropdown.innerHTML = '';
+  dd.classList.remove('open');
+  dd.innerHTML = '';
 
   try {
-    const data = await apiFetch(`/players/search/${encodeURIComponent(query)}`);
-
+    const res = await fetch(`${API}/searchplayers.php?p=${encodeURIComponent(query)}`);
+    const data = await res.json();
     spinner.classList.remove('visible');
 
-    if (!data.results || data.results.length === 0) {
-      dropdown.innerHTML = '<div class="dropdown-msg">No players found</div>';
-      dropdown.classList.add('open');
+    const players = (data?.player || []).filter(p => p.strSport === 'Soccer').slice(0, 8);
+    if (!players.length) {
+      dd.innerHTML = '<div class="dropdown-msg">No players found</div>';
+      dd.classList.add('open');
       return;
     }
 
-    data.results.slice(0, 8).forEach(p => {
+    players.forEach(p => {
       const item = document.createElement('div');
       item.className = 'dropdown-item';
       item.innerHTML = `
-        <div class="d-name">${p.name}</div>
-        <div class="d-meta">${p.position} · ${p.club?.name || '—'} · Age ${p.age ?? '—'} · ${p.nationalities?.[0] ?? ''}</div>
-      `;
+        <img src="${p.strThumb || ''}" alt="" onerror="this.style.display='none'">
+        <div>
+          <div class="d-name">${p.strPlayer}</div>
+          <div class="d-meta">${p.strPosition || '—'} · ${p.strTeam || '—'} · ${p.strNationality || ''}</div>
+        </div>`;
       item.addEventListener('click', () => selectPlayer(num, p));
-      dropdown.appendChild(item);
+      dd.appendChild(item);
     });
 
-    dropdown.classList.add('open');
-  } catch (err) {
+    dd.classList.add('open');
+  } catch(e) {
     spinner.classList.remove('visible');
-    errEl.textContent = 'Could not reach Transfermarkt API. Check your connection.';
-    errEl.classList.add('visible');
+    dd.innerHTML = '<div class="dropdown-msg">Search failed. Try again.</div>';
+    dd.classList.add('open');
   }
 }
 
-function selectPlayer(num, p) {
-  players[num] = p;
-  closeDropdown(num);
+async function selectPlayer(num, p) {
+  document.getElementById(`p${num}-dropdown`).classList.remove('open');
+  document.getElementById(`p${num}-search`).value = '';
 
-  const input = document.getElementById(`p${num}-search`);
-  const selEl = document.getElementById(`p${num}-selected`);
-  const imgEl = document.getElementById(`p${num}-sel-img`);
-  const nameEl = document.getElementById(`p${num}-sel-name`);
-  const metaEl = document.getElementById(`p${num}-sel-meta`);
+  // Fetch full profile
+  try {
+    const res = await fetch(`${API}/lookupplayer.php?id=${p.idPlayer}`);
+    const data = await res.json();
+    const full = data?.players?.[0] || p;
+    players[num] = full;
+  } catch(e) {
+    players[num] = p;
+  }
 
-  input.value = '';
-  imgEl.src = '';
-  nameEl.textContent = p.name;
-  metaEl.textContent = `${p.position} · ${p.club?.name || '—'}`;
-  selEl.classList.add('visible');
+  const pl = players[num];
+  document.getElementById(`p${num}-sel-img`).src = pl.strThumb || pl.strCutout || '';
+  document.getElementById(`p${num}-sel-name`).textContent = pl.strPlayer;
+  document.getElementById(`p${num}-sel-meta`).textContent = `${pl.strPosition || '—'} · ${pl.strTeam || '—'}`;
+  document.getElementById(`p${num}-selected`).classList.add('visible');
+  document.getElementById(`p${num}-opt-stats`).classList.add('visible');
 
-  // Fetch photo from profile in background
-  apiFetch(`/players/${p.id}/profile`).then(profile => {
-    if (profile.imageUrl) imgEl.src = profile.imageUrl;
-    players[num]._profile = profile;
-  }).catch(() => {});
-
-  updateCompareBtn();
+  updateBtn();
 }
 
 function clearPlayer(num) {
   players[num] = null;
   document.getElementById(`p${num}-selected`).classList.remove('visible');
+  document.getElementById(`p${num}-opt-stats`).classList.remove('visible');
   document.getElementById(`p${num}-search`).value = '';
-  document.getElementById(`p${num}-error`).classList.remove('visible');
-  updateCompareBtn();
   document.getElementById('results').style.display = 'none';
+  updateBtn();
 }
 
-function updateCompareBtn() {
+function updateBtn() {
   document.getElementById('compare-btn').disabled = !(players[1] && players[2]);
 }
 
-async function compare() {
-  const btn = document.getElementById('compare-btn');
-  btn.disabled = true;
-  btn.textContent = 'Loading…';
+function compare() {
+  const p1 = players[1], p2 = players[2];
+  document.getElementById('results').style.display = 'block';
 
-  try {
-    const [p1data, p2data] = await Promise.all([
-      fetchPlayerData(players[1].id),
-      fetchPlayerData(players[2].id),
-    ]);
+  // Photos & header
+  setImg('r-p1-img', p1.strThumb || p1.strRender || p1.strCutout || '');
+  setImg('r-p2-img', p2.strThumb || p2.strRender || p2.strCutout || '');
+  setText('r-p1-name', p1.strPlayer);
+  setText('r-p2-name', p2.strPlayer);
+  setText('r-p1-pos', p1.strPosition || '—');
+  setText('r-p2-pos', p2.strPosition || '—');
+  setText('r-p1-club', p1.strTeam || '—');
+  setText('r-p2-club', p2.strTeam || '—');
 
-    renderResults(p1data, p2data);
-  } catch (err) {
-    alert('Failed to load player data. Please try again.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Compare Players';
-    updateCompareBtn();
-  }
-}
+  // Flags & profile pills
+  setText('r-p1-flag', countryFlag(p1.strNationality));
+  setText('r-p2-flag', countryFlag(p2.strNationality));
+  setText('r-p1-nat', p1.strNationality || '');
+  setText('r-p2-nat', p2.strNationality || '');
+  renderPills('r-p1-pills', p1);
+  renderPills('r-p2-pills', p2);
 
-async function fetchPlayerData(id) {
-  const [profile, statsRes] = await Promise.all([
-    apiFetch(`/players/${id}/profile`),
-    apiFetch(`/players/${id}/stats`),
-  ]);
+  // Numeric values
+  const p1h = parseHeight(p1.strHeight), p2h = parseHeight(p2.strHeight);
+  const p1w = parseWeight(p1.strWeight), p2w = parseWeight(p2.strWeight);
+  const p1age = calcAge(p1.dateBorn), p2age = calcAge(p2.dateBorn);
+  const p1num = parseInt(p1.strNumber) || 0, p2num = parseInt(p2.strNumber) || 0;
 
-  // Aggregate stats across all competitions and seasons
-  const stats = (statsRes.stats || []).reduce((acc, s) => {
-    acc.goals += s.goals || 0;
-    acc.assists += s.assists || 0;
-    acc.appearances += s.appearances || 0;
-    acc.yellowCards += s.yellowCards || 0;
-    acc.redCards += s.redCards || 0;
-    acc.minutesPlayed += s.minutesPlayed || 0;
-    return acc;
-  }, { goals: 0, assists: 0, appearances: 0, yellowCards: 0, redCards: 0, minutesPlayed: 0 });
-
-  return { profile, stats };
-}
-
-function renderResults(p1, p2) {
-  const results = document.getElementById('results');
-  results.style.display = 'block';
-
-  // Headers
-  setPhoto('r-p1-img', p1.profile.imageUrl, p1.profile.name);
-  setPhoto('r-p2-img', p2.profile.imageUrl, p2.profile.name);
-  setText('r-p1-name', p1.profile.name);
-  setText('r-p2-name', p2.profile.name);
-  setText('r-p1-pos', p1.profile.position?.main || '—');
-  setText('r-p2-pos', p2.profile.position?.main || '—');
-  setText('r-p1-club', p1.profile.club?.name || '—');
-  setText('r-p2-club', p2.profile.club?.name || '—');
-
-  // Market values
-  setText('r-p1-mv', fmtMV(p1.profile.marketValue));
-  setText('r-p2-mv', fmtMV(p2.profile.marketValue));
-
-  // Profile pills
-  renderPills('r-p1-pills', p1.profile);
-  renderPills('r-p2-pills', p2.profile);
-
-  // Stat bars
-  const maxGoals = Math.max(p1.stats.goals, p2.stats.goals, 1);
-  const maxAssists = Math.max(p1.stats.assists, p2.stats.assists, 1);
-  const maxApps = Math.max(p1.stats.appearances, p2.stats.appearances, 1);
-  const maxYellow = Math.max(p1.stats.yellowCards, p2.stats.yellowCards, 1);
-  const maxRed = Math.max(p1.stats.redCards, p2.stats.redCards, 1);
-  const maxMins = Math.max(p1.stats.minutesPlayed, p2.stats.minutesPlayed, 1);
-  const maxMV = Math.max(p1.profile.marketValue || 0, p2.profile.marketValue || 0, 1);
-  const maxHeight = Math.max(p1.profile.height || 0, p2.profile.height || 0, 1);
+  // Optional manual stats
+  const g1 = parseInt(document.getElementById('p1-goals').value) || 0;
+  const g2 = parseInt(document.getElementById('p2-goals').value) || 0;
+  const a1 = parseInt(document.getElementById('p1-assists').value) || 0;
+  const a2 = parseInt(document.getElementById('p2-assists').value) || 0;
+  const ap1 = parseInt(document.getElementById('p1-apps').value) || 0;
+  const ap2 = parseInt(document.getElementById('p2-apps').value) || 0;
 
   const statDefs = [
-    { label: 'Goals',          v1: p1.stats.goals,            v2: p2.stats.goals,            max: maxGoals,  fmt: v => v },
-    { label: 'Assists',        v1: p1.stats.assists,          v2: p2.stats.assists,          max: maxAssists, fmt: v => v },
-    { label: 'Appearances',    v1: p1.stats.appearances,      v2: p2.stats.appearances,      max: maxApps,    fmt: v => v },
-    { label: 'Minutes Played', v1: p1.stats.minutesPlayed,    v2: p2.stats.minutesPlayed,    max: maxMins,    fmt: v => (v >= 1000 ? (v/1000).toFixed(1)+'k' : v) },
-    { label: 'Yellow Cards',   v1: p1.stats.yellowCards,      v2: p2.stats.yellowCards,      max: maxYellow,  fmt: v => v, lowerBetter: true },
-    { label: 'Red Cards',      v1: p1.stats.redCards,         v2: p2.stats.redCards,         max: maxRed,     fmt: v => v, lowerBetter: true },
-    { label: 'Market Value',   v1: p1.profile.marketValue||0, v2: p2.profile.marketValue||0, max: maxMV,      fmt: v => fmtMV(v) },
-    { label: 'Height',         v1: p1.profile.height||0,      v2: p2.profile.height||0,      max: maxHeight,  fmt: v => fmtHeight(v) },
+    ...(p1h && p2h ? [{ label: 'Height (cm)', v1: p1h, v2: p2h, max: Math.max(p1h,p2h), fmt: v => v+'cm' }] : []),
+    ...(p1w && p2w ? [{ label: 'Weight (kg)', v1: p1w, v2: p2w, max: Math.max(p1w,p2w), fmt: v => v+'kg' }] : []),
+    ...(p1age && p2age ? [{ label: 'Age', v1: p1age, v2: p2age, max: Math.max(p1age,p2age), fmt: v => v, lowerBetter: true }] : []),
+    ...(p1num && p2num ? [{ label: 'Jersey No.', v1: p1num, v2: p2num, max: Math.max(p1num,p2num), fmt: v => '#'+v, neutral: true }] : []),
+    ...(g1||g2 ? [{ label: 'Goals', v1: g1, v2: g2, max: Math.max(g1,g2,1), fmt: v => v }] : []),
+    ...(a1||a2 ? [{ label: 'Assists', v1: a1, v2: a2, max: Math.max(a1,a2,1), fmt: v => v }] : []),
+    ...(ap1||ap2 ? [{ label: 'Appearances', v1: ap1, v2: ap2, max: Math.max(ap1,ap2,1), fmt: v => v }] : []),
   ];
 
-  const barsHTML = statDefs.map(s => {
-    const pct1 = s.max > 0 ? (s.v1 / s.max) * 100 : 0;
-    const pct2 = s.max > 0 ? (s.v2 / s.max) * 100 : 0;
-    const p1wins = s.lowerBetter ? s.v1 < s.v2 : s.v1 > s.v2;
-    const p2wins = s.lowerBetter ? s.v2 < s.v1 : s.v2 > s.v1;
-    const w1 = p1wins ? 'winner' : '';
-    const w2 = p2wins ? 'winner' : '';
-    return `
-      <div class="stat-row">
-        <div class="stat-value-left ${w1}">${s.fmt(s.v1)}</div>
+  if (!statDefs.length) {
+    document.getElementById('stat-bars').innerHTML = '<div class="no-stats-note">Add career stats above to see a full comparison</div>';
+  } else {
+    document.getElementById('stat-bars').innerHTML = statDefs.map(s => {
+      const pct1 = (s.v1 / s.max) * 100, pct2 = (s.v2 / s.max) * 100;
+      const p1w = !s.neutral && (s.lowerBetter ? s.v1 < s.v2 : s.v1 > s.v2) ? 'winner' : '';
+      const p2w = !s.neutral && (s.lowerBetter ? s.v2 < s.v1 : s.v2 > s.v1) ? 'winner' : '';
+      return `<div class="stat-row">
+        <div class="stat-value-left ${p1w}">${s.fmt(s.v1)}</div>
         <div class="stat-bar-left"><div class="fill" style="width:${pct1}%"></div></div>
         <div class="stat-label">${s.label}</div>
         <div class="stat-bar-right"><div class="fill" style="width:${pct2}%"></div></div>
-        <div class="stat-value-right ${w2}">${s.fmt(s.v2)}</div>
+        <div class="stat-value-right ${p2w}">${s.fmt(s.v2)}</div>
       </div>`;
-  }).join('');
+    }).join('');
+  }
 
-  document.getElementById('stat-bars').innerHTML = barsHTML;
-
-  setTimeout(() => {
-    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 100);
+  setTimeout(() => document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
 }
 
-function renderPills(id, profile) {
+function renderPills(id, p) {
+  const age = calcAge(p.dateBorn);
+  const h = parseHeight(p.strHeight);
+  const w = parseWeight(p.strWeight);
   const pills = [
-    profile.age ? `Age <span>${profile.age}</span>` : null,
-    profile.height ? `Height <span>${profile.height} cm</span>` : null,
-    profile.foot ? `Foot <span>${profile.foot}</span>` : null,
-    profile.citizenship?.[0] ? `Nat. <span>${profile.citizenship[0]}</span>` : null,
+    age ? `Age <span>${age}</span>` : null,
+    h ? `Height <span>${h}cm</span>` : null,
+    w ? `Weight <span>${w}kg</span>` : null,
+    p.strSide ? `Foot <span>${p.strSide}</span>` : null,
+    p.strNumber ? `No. <span>#${p.strNumber}</span>` : null,
+    p.strStatus ? `<span>${p.strStatus}</span>` : null,
   ].filter(Boolean);
   document.getElementById(id).innerHTML = pills.map(p => `<div class="pill">${p}</div>`).join('');
 }
 
-function setText(id, val) { document.getElementById(id).textContent = val || '—'; }
+function setText(id, val) { const el = document.getElementById(id); if(el) el.textContent = val||'—'; }
+function setImg(id, url) { const el = document.getElementById(id); if(el && url) { el.src = url; el.onerror = () => el.style.display='none'; } }
 
-function setPhoto(id, url, name) {
-  const img = document.getElementById(id);
-  if (url) {
-    img.src = url;
-    img.onerror = () => { img.style.display = 'none'; };
-  } else {
-    img.style.display = 'none';
-  }
-}
-
-// Init
 setupSearch(1);
 setupSearch(2);
 </script>
